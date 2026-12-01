@@ -36,7 +36,50 @@ export class AppointmentsService {
     });
   }
 
-  findAll() {
+  async findAll() {
     return this.prisma.appointment.findMany();
+  }
+
+  async findOne(id: number) {
+    return this.prisma.appointment.findUnique({
+      where: { id },
+      include: {
+        patient: {
+          select: {
+            patientName: true,
+            patientLastName: true,
+          },
+        },
+      },
+    });
+  }
+
+  async update(
+    id: number,
+    data: { appointmentDate?: Date; observation?: string },
+  ) {
+    const appointment = await this.prisma.appointment.findUnique({
+      where: { id },
+    });
+    if (!appointment) throw new NotFoundException('La cita no existe');
+
+    return this.prisma.appointment.update({
+      where: { id },
+      data: {
+        appointmentDate: data.appointmentDate
+          ? new Date(data.appointmentDate)
+          : undefined,
+        observation: data.observation,
+      },
+    });
+  }
+
+  async remove(id: number) {
+    const appointment = await this.prisma.appointment.findUnique({
+      where: { id },
+    });
+    if (!appointment) throw new NotFoundException('La cita no existe');
+
+    return this.prisma.appointment.delete({ where: { id } });
   }
 }
