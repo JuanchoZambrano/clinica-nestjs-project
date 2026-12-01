@@ -33,8 +33,11 @@ export class PatientsService {
 
   async findOne(id: number) {
     const numericId = Number(id);
+
     const patient = await this.prisma.patient.findUnique({
-      where: { id: numericId },
+      where: {
+        id: numericId,
+      },
       include: {
         appointments: {
           orderBy: {
@@ -42,13 +45,8 @@ export class PatientsService {
           },
           include: {
             medic: {
-              include: {
-                user: {
-                  select: {
-                    userName: true,
-                    userEmail: true,
-                  },
-                },
+              select: {
+                professionalCode: true,
                 specialty: {
                   select: {
                     specialtyName: true,

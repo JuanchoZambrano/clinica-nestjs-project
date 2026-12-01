@@ -8,8 +8,13 @@ import {
   MinLength,
 } from 'class-validator';
 import { Type } from 'class-transformer';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class RegisterDto {
+  @ApiProperty({
+    description: 'Nombre del usuario',
+    example: 'Juan'
+  })
   @IsString()
   @IsNotEmpty({ message: 'El nombre es obligatorio' })
   @MinLength(3, { message: 'El nombre debe tener mínimo 3 caracteres' })
@@ -18,6 +23,10 @@ export class RegisterDto {
   })
   userName!: string;
 
+  @ApiProperty({
+    description: 'Correo electrónico del usuario',
+    example: 'juan@example.com'
+  })
   @IsEmail({}, { message: 'El correo no tiene un formato válido' })
   @IsNotEmpty({ message: 'El correo es obligatorio' })
   @MaxLength(120, {
@@ -25,6 +34,10 @@ export class RegisterDto {
   })
   userEmail!: string;
 
+  @ApiProperty({
+    description: 'Contraseña del usuario',
+    example: 'contraseña123'
+  })
   @IsString()
   @IsNotEmpty({ message: 'La contraseña es obligatoria' })
   @MinLength(8, {
@@ -35,6 +48,10 @@ export class RegisterDto {
   })
   userPassword!: string;
 
+  @ApiProperty({
+    description: 'ID del rol del usuario',
+    example: 1
+  })
   @Type(() => Number)
   @IsInt({ message: 'El id del rol debe ser un número entero' })
   @IsPositive({ message: 'El id del rol debe ser un número positivo' })
