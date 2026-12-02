@@ -54,7 +54,6 @@ export class CreatePatientDto {
     description: 'Fecha de nacimiento del paciente',
     example: '1990-01-01'
   })
-  @IsString()
   @IsNotEmpty({ message: 'La fecha es obligatoria' })
   @Type(() => Date)
   @IsDate({ message: 'La fecha debe ser una fecha válida' })
