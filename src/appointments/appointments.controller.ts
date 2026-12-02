@@ -1,9 +1,10 @@
 import { Body, Controller, Post, Get, Delete, Put, Param } from '@nestjs/common';
 import { AppointmentsService } from './appointments.service.js';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { CreateAppointmentDto } from './dto/create.appointment.dto.js';
 import { UpdateAppointmentDto } from './dto/update.appointment.dto.js';
 
+@ApiBearerAuth('bearer')
 @Controller('appointments')
 @ApiTags('Appointments')
 export class AppointmentsController {

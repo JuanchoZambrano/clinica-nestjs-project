@@ -18,6 +18,11 @@ export class AppointmentsService {
     const patient = await this.patientsService.findOne(data.patientId);
     if (!patient) throw new NotFoundException('El paciente no existe');
 
+    const medic = await this.prisma.medic.findUnique({
+      where: { id: data.medicId },
+    });
+    if (!medic) throw new NotFoundException('El médico no existe');
+
     return this.prisma.appointment.create({
       data: {
         patientId: data.patientId,

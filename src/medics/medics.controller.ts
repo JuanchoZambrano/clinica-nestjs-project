@@ -14,8 +14,9 @@ import { UseGuards } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 
+@ApiBearerAuth('bearer')
 @Controller('medics')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles('ADMIN', 'RECEPTIONIST')

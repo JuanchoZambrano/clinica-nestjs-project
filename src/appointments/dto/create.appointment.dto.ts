@@ -11,14 +11,13 @@ import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateAppointmentDto {
-  @ApiProperty({
+@ApiProperty({
     description: 'Fecha de la cita',
     example: '2023-10-10T10:00:00.000Z',
   })
-  @IsString()
+  @Type(() => Date)
   @IsDate({ message: 'La fecha debe ser una fecha válida' })
   @IsNotEmpty({ message: 'La fecha de la cita es obligatoria' })
-  @Type(() => Date)
   appointmentDate: Date;
 
   @ApiProperty({

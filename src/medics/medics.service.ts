@@ -67,7 +67,7 @@ export class MedicsService {
     });
 
     if (!medic) {
-      throw new NotFoundException(`El paciente con ID ${id} no existe`);
+      throw new NotFoundException(`El medico con ID ${id} no existe`);
     }
 
     return medic;
