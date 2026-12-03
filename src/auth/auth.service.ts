@@ -9,10 +9,14 @@ import jwt from 'jsonwebtoken';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class AuthService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly configService: ConfigService,
+  ) {}
 
   async register(registerDto: RegisterDto) {
     const existingUser = await this.prisma.user.findUnique({
@@ -53,11 +57,19 @@ export class AuthService {
     ) {
       throw new UnauthorizedException('Credenciales inválidas');
     }
-    const token = jwt.sign(
-      { id: user.id, email: user.userEmail, role: user.role.roleName },
-      process.env.JWT_SECRET as string,
-      { expiresIn: '8h' },
-    );
+
+    const payload = {
+      sub: user.id,
+      email: user.userEmail,
+      role: user.role.roleName,
+    };
+
+    const secret = this.configService.getOrThrow<string>('JWT_SECRET');
+
+    const token = jwt.sign(payload, secret, {
+      expiresIn: '8h',
+    });
+
     return { token };
   }
 }
