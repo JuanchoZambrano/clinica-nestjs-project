@@ -8,8 +8,13 @@ import {
   IsPositive,
 } from 'class-validator';
 import { Type } from 'class-transformer';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateMedicDto {
+  @ApiProperty({
+    description: 'Codigo profesional del medico',
+    example: 'MED-001',
+  })
   @IsString()
   @IsNotEmpty({ message: 'El codigo de profesional es obligatorio' })
   @MinLength(2, {
@@ -22,6 +27,10 @@ export class CreateMedicDto {
   })
   professionalCode: string;
 
+  @ApiProperty({
+    description: 'Telefono del medico',
+    example: '1234567890',
+  })
   @IsString()
   @IsOptional()
   @MaxLength(20, {
@@ -29,11 +38,19 @@ export class CreateMedicDto {
   })
   medicPhone: string;
 
+  @ApiProperty({
+    description: 'Id del medico',
+    example: 1,
+  })
   @Type(() => Number)
   @IsInt({ message: 'El id de usuario debe ser un número entero' })
   @IsPositive({ message: 'El id de usuario debe ser un número positivo' })
   userId: number;
 
+  @ApiProperty({
+    description: 'Id de la especialidad del medico',
+    example: 1,
+  })
   @Type(() => Number)
   @IsInt({ message: 'El id de especialidad debe ser un número entero' })
   @IsPositive({ message: 'El id de especialidad debe ser un número positivo' })
